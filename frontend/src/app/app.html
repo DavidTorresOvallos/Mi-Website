@@ -115,18 +115,98 @@
               <p class="sub">{{ c().titular }}</p>
             </div>
           }
+          @case ('vida') {
+            <div class="ascenso vida tarjeta ancha">
+              <span class="chip">KM {{ pad(pa.km) }} · {{ t().vidaChip }}</span>
+              <h2>{{ t().vidaTitulo }}</h2>
+              <p class="sub">{{ t().vidaSub }}</p>
+              @let av = vida();
+              @let o = vo();
+              @if (movil()) {
+              @let mvv = motoVidaV();
+              <svg class="grafica vertical" [attr.viewBox]="'0 0 ' + gvv.w + ' ' + gvv.h" role="img" [attr.aria-label]="t().vidaTitulo">
+                <path [attr.d]="gvv.camino" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="12" stroke-linecap="round"/>
+                <path [attr.d]="gvv.camino" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="10 12"/>
+                @for (hh of gvv.hitos; track hh.t; let k = $index) {
+                  <circle [attr.cx]="hh.x" [attr.cy]="hh.y" r="9" [attr.fill]="av >= hh.t - 0.02 ? '#ff8a3d' : '#2a1a5a'" stroke="#fff" stroke-width="3"/>
+                  <g [style.opacity]="av >= hh.t - 0.12 ? 1 : 0.35">
+                    <text [attr.x]="92" [attr.y]="hh.y - 8" class="hito-a">{{ t().vidaHitos[k].a }}</text>
+                    <text [attr.x]="92" [attr.y]="hh.y + 16" class="hito-t">{{ t().vidaHitos[k].t[0] }}</text>
+                    <text [attr.x]="92" [attr.y]="hh.y + 38" class="hito-t">{{ t().vidaHitos[k].t[1] }}</text>
+                  </g>
+                }
+                <!-- motito -->
+                <g [attr.transform]="'translate(' + (mvv.x + 28) + ' ' + mvv.y + ') scale(1.2)'">
+                  <g transform="translate(0 -11)">
+                    <circle cx="-13" cy="0" r="9" fill="#150c2a" stroke="#fff" stroke-width="2"/><circle cx="14" cy="0" r="9" fill="#150c2a" stroke="#fff" stroke-width="2"/>
+                    <path d="M-13 0 L-4 -12 L9 -12 L14 0 M-4 -12 L-8 -17 L2 -17 L9 -12" fill="none" stroke="#ff8a3d" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+                    <path d="M-5 -17 L-1 -29 L5 -29" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="1" cy="-35" r="4.6" fill="#fff"/>
+                  </g>
+                </g>
+              </svg>
+              } @else {
+              @let mv = motoVida();
+              <svg class="grafica" [attr.viewBox]="'0 0 ' + gv.w + ' ' + o.h" role="img" [attr.aria-label]="t().vidaTitulo">
+                <path [attr.d]="gv.camino" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="12" stroke-linecap="round"/>
+                <path [attr.d]="gv.camino" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="10 12"/>
+                @for (hh of gv.hitos; track hh.t; let k = $index) {
+                  <circle [attr.cx]="hh.x" [attr.cy]="hh.y" r="9" [attr.fill]="av >= hh.t - 0.02 ? '#ff8a3d' : '#2a1a5a'" stroke="#fff" stroke-width="3"/>
+                  <g [style.opacity]="av >= hh.t - 0.12 ? 1 : 0.35">
+                    <text [attr.x]="hh.x" [attr.y]="hh.y + (hh.arriba ? o.a[0] : o.a[1])" text-anchor="middle" class="hito-a">{{ t().vidaHitos[k].a }}</text>
+                    <text [attr.x]="hh.x" [attr.y]="hh.y + (hh.arriba ? o.l1[0] : o.l1[1])" text-anchor="middle" class="hito-t">{{ t().vidaHitos[k].t[0] }}</text>
+                    <text [attr.x]="hh.x" [attr.y]="hh.y + (hh.arriba ? o.l2[0] : o.l2[1])" text-anchor="middle" class="hito-t">{{ t().vidaHitos[k].t[1] }}</text>
+                  </g>
+                }
+                <!-- motito -->
+                <g [attr.transform]="'translate(' + mv.x + ' ' + mv.y + ') rotate(' + mv.ang + ') scale(1.6)'">
+                  <g transform="translate(0 -11)">
+                    <circle cx="-13" cy="0" r="9" fill="#150c2a" stroke="#fff" stroke-width="2"/><circle cx="14" cy="0" r="9" fill="#150c2a" stroke="#fff" stroke-width="2"/>
+                    <path d="M-13 0 L-4 -12 L9 -12 L14 0 M-4 -12 L-8 -17 L2 -17 L9 -12" fill="none" stroke="#ff8a3d" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+                    <path d="M-5 -17 L-1 -29 L5 -29" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="1" cy="-35" r="4.6" fill="#fff"/>
+                  </g>
+                </g>
+              </svg>
+              }
+            </div>
+          }
           @case ('sobre-mi') {
             <div class="duo">
-              <article class="tarjeta foto">
+              <article class="foto sin-caja">
                 <div class="arco"><img src="/foto-david.webp" [alt]="t().fotoAlt"></div>
                 <p class="lugar">{{ t().lugar }}</p>
               </article>
-              <article class="tarjeta">
+              <article class="sin-caja">
                 <span class="chip">KM {{ pad(pa.km) }} · {{ t().sobreChip }}</span>
                 <h2>{{ t().sobreTitulo }}</h2>
                 @for (x of c().sobreMi; track x) { <p>{{ x }}</p> }
                 <div class="etiquetas">@for (x of t().sobreTags; track x) { <span>{{ x }}</span> }</div>
               </article>
+            </div>
+          }
+          @case ('trabajo') {
+            <div class="trabajo">
+              <span class="chip">KM {{ pad(pa.km) }} · {{ t().trabajoChip }}</span>
+              <h2>{{ t().trabajoTitulo }}</h2>
+              <p class="lead">{{ t().trabajoLead }}</p>
+              <div class="trabajo-fila">
+                <div class="trabajo-texto">
+                  @let tv = trab();
+                  <ol class="flujo" [style.--av]="tv">
+                    @for (x of t().trabajoFlujo; track x; let k = $index) {
+                      <li [class.on]="tv >= k / 3 - 0.02"><i>{{ k + 1 }}</i><span>{{ x }}</span></li>
+                    }
+                  </ol>
+                  <p class="flujo-nota">{{ t().trabajoAuto }}</p>
+                  <p class="enfoque">{{ t().trabajoEnfoque[0] }}<mark class="realce">{{ t().trabajoEnfoque[1] }}</mark>{{ t().trabajoEnfoque[2] }}</p>
+                  <div class="etiquetas">@for (x of t().trabajoTags; track x) { <span>{{ x }}</span> }</div>
+                </div>
+                <figure class="trabajo-img">
+                  <img src="/pochonance-login.webp" [alt]="t().trabajoImgAlt" loading="lazy">
+                  <figcaption>{{ t().trabajoImgPie }}</figcaption>
+                </figure>
+              </div>
             </div>
           }
           @case ('trayectoria') {
@@ -141,7 +221,7 @@
             </div>
           }
           @case ('formacion') {
-            <div class="tray tarjeta ancha">
+            <div class="cartel">
               <span class="chip">KM {{ pad(pa.km) }} · {{ t().formChip }}</span>
               <h2>{{ t().formTitulo }}</h2>
               <h3 class="cargo">{{ t().formCarrera }}</h3>
@@ -149,104 +229,6 @@
               <p class="lugar2"><b>{{ t().formUni }}</b></p>
               <p>{{ t().formNota }}</p>
               <p>{{ t().idiomasLinea }}</p>
-            </div>
-          }
-          @case ('ascenso') {
-            <div class="ascenso tarjeta ancha">
-              <span class="chip">KM {{ pad(pa.km) }} · {{ t().ascChip }}</span>
-              <h2>{{ titulo(t().ascTitulo) }}</h2>
-              <p class="sub">{{ t().ascSub }}</p>
-              @let m = motito();
-              <svg class="grafica" [attr.viewBox]="'0 0 ' + gr.w + ' ' + gr.h" role="img" [attr.aria-label]="titulo(t().ascTitulo)">
-                <defs>
-                  <linearGradient id="montana" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb680" stop-opacity=".85"/><stop offset=".55" stop-color="#8a5aa8" stop-opacity=".55"/><stop offset="1" stop-color="#2a1a5a" stop-opacity=".25"/></linearGradient>
-                  <clipPath id="recorrido"><rect x="0" y="0" [attr.width]="m.x" [attr.height]="gr.h"/></clipPath>
-                </defs>
-                @for (tk of gr.ticks; track tk.v) {
-                  <line x1="54" [attr.x2]="gr.w - 24" [attr.y1]="tk.y" [attr.y2]="tk.y" stroke="#fff" stroke-opacity=".16"/>
-                  <text x="46" [attr.y]="tk.y + 4" text-anchor="end" class="eje">{{ tk.v }}{{ t().ascEje === '×' ? '×' : '' }}</text>
-                }
-                @for (ms of gr.meses; track ms.m) { <text [attr.x]="ms.x" [attr.y]="gr.h - 14" text-anchor="middle" class="eje">{{ t().meses[ms.m] }}</text> }
-                <path [attr.d]="gr.area" fill="url(#montana)"/>
-                <path [attr.d]="gr.linea" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/>
-                <path [attr.d]="gr.linea" fill="none" stroke="#ffb680" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#recorrido)"/>
-                <!-- bandera en la cima -->
-                <g [attr.transform]="'translate(' + (gr.fin.x + 26) + ' ' + gr.fin.y + ')'" [style.opacity]="ascenso() > 0.97 ? 1 : 0.35"><line x1="0" y1="0" x2="0" y2="-40" stroke="#fff" stroke-width="2.5"/><path d="M0 -40 L24 -33 L0 -25 Z" fill="#ff8a3d"/></g>
-                <!-- motito -->
-                <g [attr.transform]="'translate(' + m.x + ' ' + m.y + ') rotate(' + m.ang + ') scale(1.9)'">
-                  <g transform="translate(0 -11)">
-                    <circle cx="-13" cy="0" r="9" fill="#150c2a" stroke="#fff" stroke-width="2"/><circle cx="14" cy="0" r="9" fill="#150c2a" stroke="#fff" stroke-width="2"/>
-                    <path d="M-13 0 L-4 -12 L9 -12 L14 0 M-4 -12 L-8 -17 L2 -17 L9 -12" fill="none" stroke="#ff8a3d" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-                    <path d="M-5 -17 L-1 -29 L5 -29" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="1" cy="-35" r="4.6" fill="#fff"/>
-                  </g>
-                </g>
-              </svg>
-              <small>{{ t().ascNota }}</small>
-            </div>
-          }
-          @case ('proyectos') {
-            <div class="proyectos">
-              <span class="chip">KM {{ pad(pa.km) }} · {{ t().proyChip }}</span>
-              <h2>{{ t().proyTitulo }}</h2>
-              <p>{{ t().proyTexto }}</p>
-              <ul class="logos">
-                @for (l of logos; track l.nombre) {
-                  <li><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path [attr.d]="l.path" [attr.fill]="l.color"/></svg><span>{{ l.nombre }}</span></li>
-                }
-              </ul>
-            </div>
-          }
-          @case ('prueba') {
-            <div class="prueba tarjeta ancha">
-              <span class="chip">KM {{ pad(pa.km) }} · {{ t().pruebaChip }}</span>
-              <h2>{{ t().pruebaTitulo }}</h2>
-              <div class="pruebas">
-                @for (x of t().pruebas; track x.t; let n = $index) { <div><b>{{ n + 1 }}</b><h4>{{ x.t }}</h4><p>{{ x.d }}</p></div> }
-              </div>
-              <small>{{ t().pruebaCierre }}</small>
-            </div>
-          }
-          @case ('salida') {
-            <div class="hero">
-              <p class="rol">{{ c().rol }}</p>
-              <h1>DAVID TORRES</h1>
-              <p class="sub">{{ c().titular }}</p>
-            </div>
-          }
-          @case ('sobre-mi') {
-            <div class="duo">
-              <article class="tarjeta foto">
-                <div class="arco"><img src="/foto-david.webp" [alt]="t().fotoAlt"></div>
-                <p class="lugar">{{ t().lugar }}</p>
-              </article>
-              <article class="tarjeta">
-                <span class="chip">KM {{ pad(pa.km) }} · {{ t().sobreChip }}</span>
-                <h2>{{ t().sobreTitulo }}</h2>
-                @for (x of c().sobreMi; track x) { <p>{{ x }}</p> }
-                <div class="etiquetas">@for (x of t().sobreTags; track x) { <span>{{ x }}</span> }</div>
-              </article>
-            </div>
-          }
-          @case ('trayectoria') {
-            <div class="duo tray">
-              <article class="tarjeta">
-                <span class="chip">KM {{ pad(pa.km) }} · {{ t().trayChip }}</span>
-                <h2>{{ t().expTitulo }}</h2>
-                <h3 class="cargo">{{ t().expCargo }}</h3>
-                <p class="fecha">{{ t().expFecha }}</p>
-                <p><b>{{ t().expLugar }}</b></p>
-                <p>{{ t().expDetalle }}</p>
-              </article>
-              <article class="tarjeta">
-                <span class="chip">{{ t().trayTitulo }}</span>
-                <h2>{{ t().formTitulo }}</h2>
-                <h3 class="cargo">{{ t().formCarrera }}</h3>
-                <p class="fecha">{{ t().formFecha }}</p>
-                <p><b>{{ t().formUni }}</b></p>
-                <p>{{ t().formNota }}</p>
-                <p>{{ t().idiomasLinea }}</p>
-              </article>
             </div>
           }
           @case ('taller') {

@@ -44,10 +44,9 @@ export const CONTENIDO: Record<Lang, Contenido> = {
       'Construyo sistemas que mueven dinero real y no pueden fallar: integraciones con APIs externas, ' +
       'automatización de procesos y backends concurrentes, con pruebas y diagnóstico en producción.',
     sobreMi: [
-      'Trabajo como desarrollador principal en Pochonance, una plataforma financiera de compraventa P2P de cripto, donde automatizamos procesos con ' +
-        'sistemas de scraping complejos y potentes, construidos en Java con Angular: desde la asignación automática de ventas hasta la verificación de pagos, los retiros y los bots de Telegram que operan el día a día.',
-      'Mi enfoque no es solo hacer un sistema que se vea bonito: es crear una solución real que genere un retorno real ' +
-        'para el negocio, con ingresos y ganancias que se puedan medir.',
+      'Soy David, de Cúcuta. De niño quería hacer videojuegos, y de ahí nació mi amor por la ingeniería.',
+      'Me gusta leer, las motos y pensar cómo usar las tecnologías nuevas para resolver problemas de personas reales.',
+      'Me comunico bien, propongo ideas y busco liderar, pero sobre todo ser humilde para seguir aprendiendo.',
     ],
     metricas: [
       { valor: '2', etiqueta: 'nodos en redundancia' },
@@ -122,10 +121,9 @@ export const CONTENIDO: Record<Lang, Contenido> = {
       'I build systems that move real money and cannot fail: integrations with external APIs, ' +
       'process automation and concurrent backends, backed by tests and production diagnostics.',
     sobreMi: [
-      'I work as the main developer at Pochonance, a financial platform for P2P crypto trading, where we automate processes with ' +
-        'complex, powerful scraping systems built in Java with Angular: from automatic sale allocation to payment verification, withdrawals and the Telegram bots that run day-to-day operations.',
-      'My approach is not just to build a system that looks good: it is to create a real solution that generates a real return ' +
-        'for the business, with income and profit you can measure.',
+      'I\u2019m David, from Cúcuta, Colombia. As a kid I wanted to make video games, and that is where my love for engineering began.',
+      'I like reading, motorcycles, and thinking about how to use new technology to solve real people\u2019s problems.',
+      'I communicate well, bring ideas and try to lead, but above all I aim to stay humble and keep learning.',
     ],
     metricas: [
       { valor: '2', etiqueta: 'redundant nodes' },
@@ -211,6 +209,8 @@ export interface Textos {
   prologoA: string; prologoB: string; prologoC: string; prologoBoton: string;
   pruebaChip: string; pruebaTitulo: string; pruebas: { t: string; d: string }[]; pruebaCierre: string; idiomasLinea: string;
   trayChip: string; trayTitulo: string; expTitulo: string; expCargo: string; expFecha: string; expLugar: string; expDetalle: string; formTitulo: string; formCarrera: string; formUni: string; formFecha: string; formNota: string;
+  trabajoChip: string; trabajoTitulo: string; trabajoLead: string; trabajoFlujo: string[]; trabajoAuto: string; trabajoEnfoque: string[]; trabajoImgAlt: string; trabajoImgPie: string; trabajoTags: string[];
+  vidaChip: string; vidaTitulo: string; vidaSub: string; vidaHitos: { a: string; t: string[] }[];
   sobreTitulo: string; sobreChip: string; lugar: string; sobreTags: string[]; fotoAlt: string;
   problema: string; solucion: string; resultado: string;
   tallerChip: string; tallerTitulo: string;
@@ -224,11 +224,11 @@ export const UI: Record<Lang, Textos> = {
   es: {
     navSobre: 'Sobre mí', navProyectos: 'Proyectos', navStack: 'Stack', navResumen: 'Resumen rápido', navContacto: 'Contacto',
     heroArrancar: 'Arrancar el viaje ↓', heroResumen: 'Ver resumen rápido',
-    paradas: { formacion: 'Formación', ascenso: 'El ascenso', proyectos: 'Mis proyectos', prologo: 'Prólogo', prueba: 'La prueba', salida: 'Salida', 'sobre-mi': 'Sobre mí', trayectoria: 'Mi camino', 'proy-1': 'Colinas 1–2', 'proy-2': 'Colinas 3–4', 'proy-3': 'Colinas 5–6', taller: 'Taller · Stack', destino: 'Hablemos' },
+    paradas: { formacion: 'Formación', ascenso: 'El ascenso', proyectos: 'Mis proyectos', prologo: 'Prólogo', prueba: 'La prueba', salida: 'Salida', vida: 'Mi historia', trabajo: 'Mi trabajo', 'sobre-mi': 'Sobre mí', trayectoria: 'Mi camino', 'proy-1': 'Colinas 1–2', 'proy-2': 'Colinas 3–4', 'proy-3': 'Colinas 5–6', taller: 'Taller · Stack', destino: 'Hablemos' },
     proyecto: 'Proyecto',
     expPuente: 'Así ha crecido la operación ↓', formChip: 'Formación',
     titulo: 'David Torres · Mi Biker Curriculum',
-    ascAuto: 'La verificación de pagos es automática: el sistema detecta el pago en el banco y lo confirma sin intervención humana.',
+    ascAuto: 'La verificación de pagos es automática: el sistema detecta el pago y lo confirma sin intervención humana.',
     ascLinea1: 'Con los sistemas (datos reales)', ascLinea2: 'Ritmo de las primeras semanas (referencia)',
     ascChip: 'El ascenso', ascTitulo: 'Las ventas semanales se multiplicaron por más de {n} en cinco meses', ascSub: 'Ventas P2P semanales de Pochonance',
     ascNota: 'Datos reales, expresados como índice (promedio de las 4 primeras semanas = 1×), media móvil de 3 semanas. Sin cifras absolutas del negocio.', ascEje: 'veces', meses: ['Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
@@ -246,7 +246,21 @@ export const UI: Record<Lang, Textos> = {
     trayChip: 'Trayectoria', trayTitulo: 'Mi camino hasta aquí', expTitulo: 'Experiencia', expCargo: 'Desarrollador de software', expFecha: 'Mayo 2026 – actualidad',
     expLugar: 'Pochonance · plataforma financiera de compraventa P2P de cripto', expDetalle: 'Backend en Java y Spring Boot, frontend en Angular y automatización. Diagnóstico en producción, pruebas y mejoras sobre un sistema que opera todos los días.',
     formTitulo: 'Formación', formCarrera: 'Ingeniería de Sistemas', formUni: 'Universidad Francisco de Paula Santander', formFecha: 'Desde 2017', formNota: 'Cúcuta, Norte de Santander, Colombia',
-    sobreTitulo: 'Parada en el mirador', sobreChip: 'Sobre mí', lugar: 'Cúcuta, Colombia', sobreTags: ['Angular', 'Spring Boot', 'Python', 'Automatización'],
+    trabajoImgAlt: 'Pantalla de acceso de la plataforma Pochonance', trabajoImgPie: 'Pochonance · la plataforma en la que trabajo',
+    trabajoChip: 'Mi trabajo', trabajoTitulo: 'Lo que hago', trabajoTags: ['Java', 'Spring Boot', 'Angular', 'Python', 'MySQL', 'Automatización'],
+    trabajoLead: 'Desarrollador principal en Pochonance, plataforma financiera de compraventa P2P de cripto.',
+    trabajoFlujo: ['Venta', 'Asignación', 'Verificación', 'Retiro'], trabajoAuto: 'Todo el recorrido, automatizado.',
+    trabajoEnfoque: ['Mi enfoque no es solo hacer un sistema que se vea bonito: es crear una solución real que genere un ', 'retorno real', ' para el negocio, con ingresos y ganancias que se puedan medir.'],
+    vidaChip: 'Mi historia', vidaTitulo: 'Antes del código, el camino', vidaSub: 'Un recorrido corto por mi vida',
+    vidaHitos: [
+      { a: '1999', t: ['Nací', '28 de mayo'] },
+      { a: 'De niño', t: ['Soñaba con hacer', 'videojuegos'] },
+      { a: '2016', t: ['Terminé', 'el colegio'] },
+      { a: '2017', t: ['Comencé mi carrera de', 'Ingeniería de Sistemas'] },
+      { a: 'Con amigos', t: ['Inicié un estudio', 'de videojuegos'] },
+      { a: '2026', t: ['Mi primer trabajo', 'como desarrollador'] },
+    ],
+    sobreTitulo: 'Parada en el mirador', sobreChip: 'Sobre mí', lugar: 'Cúcuta, Colombia', sobreTags: ['Motos', 'Lectura', 'Videojuegos', 'Nuevas tecnologías'],
     fotoAlt: 'Retrato de David Torres en una terraza, con banderas de Colombia al fondo',
     problema: 'Problema', solucion: 'Solución', resultado: 'Resultado',
     tallerChip: 'Taller', tallerTitulo: 'Con qué construyo',
@@ -258,11 +272,11 @@ export const UI: Record<Lang, Textos> = {
   en: {
     navSobre: 'About', navProyectos: 'Projects', navStack: 'Stack', navResumen: 'Quick summary', navContacto: 'Contact',
     heroArrancar: 'Start the journey ↓', heroResumen: 'See quick summary',
-    paradas: { formacion: 'Education', ascenso: 'The climb', proyectos: 'My projects', prologo: 'Prologue', prueba: 'The proof', salida: 'Departure', 'sobre-mi': 'About me', trayectoria: 'My path', 'proy-1': 'Hills 1–2', 'proy-2': 'Hills 3–4', 'proy-3': 'Hills 5–6', taller: 'Workshop · Stack', destino: 'Let’s talk' },
+    paradas: { formacion: 'Education', ascenso: 'The climb', proyectos: 'My projects', prologo: 'Prologue', prueba: 'The proof', salida: 'Departure', vida: 'My story', trabajo: 'My work', 'sobre-mi': 'About me', trayectoria: 'My path', 'proy-1': 'Hills 1–2', 'proy-2': 'Hills 3–4', 'proy-3': 'Hills 5–6', taller: 'Workshop · Stack', destino: 'Let’s talk' },
     proyecto: 'Project',
     expPuente: 'How the operation has grown ↓', formChip: 'Education',
     titulo: 'David Torres · My Biker Curriculum',
-    ascAuto: 'Payment verification is automatic: the system detects the payment at the bank and confirms it with no human intervention.',
+    ascAuto: 'Payment verification is automatic: the system detects the payment and confirms it with no human intervention.',
     ascLinea1: 'With the systems (real data)', ascLinea2: 'Pace of the first weeks (reference)',
     ascChip: 'The climb', ascTitulo: 'Weekly sales multiplied by more than {n} in five months', ascSub: 'Weekly P2P sales at Pochonance',
     ascNota: 'Real data, shown as an index (average of the first 4 weeks = 1×), 3-week moving average. No absolute business figures.', ascEje: '×', meses: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -280,7 +294,21 @@ export const UI: Record<Lang, Textos> = {
     trayChip: 'Path', trayTitulo: 'My path so far', expTitulo: 'Experience', expCargo: 'Software developer', expFecha: 'May 2026 – present',
     expLugar: 'Pochonance · financial platform for P2P crypto trading', expDetalle: 'Backend in Java and Spring Boot, Angular frontend and automation. Production diagnostics, testing and improvements on a system that runs every day.',
     formTitulo: 'Education', formCarrera: 'Systems Engineering', formUni: 'Universidad Francisco de Paula Santander', formFecha: 'Since 2017', formNota: 'Cúcuta, Norte de Santander, Colombia',
-    sobreTitulo: 'Stop at the lookout', sobreChip: 'About me', lugar: 'Cúcuta, Colombia', sobreTags: ['Angular', 'Spring Boot', 'Python', 'Automation'],
+    trabajoImgAlt: 'Login screen of the Pochonance platform', trabajoImgPie: 'Pochonance · the platform I work on',
+    trabajoChip: 'My work', trabajoTitulo: 'What I do', trabajoTags: ['Java', 'Spring Boot', 'Angular', 'Python', 'MySQL', 'Automation'],
+    trabajoLead: 'Main developer at Pochonance, a financial platform for P2P crypto trading.',
+    trabajoFlujo: ['Sale', 'Allocation', 'Verification', 'Withdrawal'], trabajoAuto: 'The whole route, automated.',
+    trabajoEnfoque: ['My approach is not just to build a system that looks good: it is to create a real solution that generates a ', 'real return', ' for the business, with income and profit you can measure.'],
+    vidaChip: 'My story', vidaTitulo: 'Before the code, the road', vidaSub: 'A short ride through my life',
+    vidaHitos: [
+      { a: '1999', t: ['Born', 'May 28'] },
+      { a: 'As a kid', t: ['I dreamed of', 'making video games'] },
+      { a: '2016', t: ['Finished', 'high school'] },
+      { a: '2017', t: ['I started my degree in', 'Systems Engineering'] },
+      { a: 'With friends', t: ['I started a video', 'game studio'] },
+      { a: '2026', t: ['My first job', 'as a developer'] },
+    ],
+    sobreTitulo: 'Stop at the lookout', sobreChip: 'About me', lugar: 'Cúcuta, Colombia', sobreTags: ['Motorcycles', 'Reading', 'Video games', 'New technology'],
     fotoAlt: 'Portrait of David Torres on a terrace with Colombian flags in the background',
     problema: 'Problem', solucion: 'Solution', resultado: 'Result',
     tallerChip: 'Workshop', tallerTitulo: 'What I build with',

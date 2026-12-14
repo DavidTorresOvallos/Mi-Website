@@ -173,3 +173,98 @@ $serif: 'Playfair Display', Georgia, serif;
 @media (max-width: 760px) { .prologo .acciones { flex-wrap: wrap; gap: 10px; } }
 
 .ascenso .auto { margin: 8px auto 4px; max-width: 820px; background: rgba(255, 182, 128, .14); border: 1px solid rgba(255, 182, 128, .55); border-radius: 12px; padding: 8px 14px; font-weight: 700; font-size: clamp(12px, 1.2vw, 16px); }
+
+.vida .grafica { max-height: 46vh; }
+.vida .hito-a { fill: #ffb680; font-weight: 800; font-size: 22px; font-family: 'Playfair Display', serif; }
+.vida .hito-t { fill: #fff; font-weight: 600; font-size: 15px; }
+@media (max-width: 760px) { .vida .grafica { max-height: 40vh; } .vida .hito-a { font-size: 32px; } .vida .hito-t { font-size: 24px; } }
+
+.vida .grafica.vertical { max-height: 58vh; width: 100%; }
+@media (max-width: 760px) { .vida .vertical .hito-a { font-size: 28px; } .vida .vertical .hito-t { font-size: 20px; } .vida h2 { font-size: 24px; } }
+
+.trabajo-fila { display: flex; gap: clamp(18px, 3vw, 40px); align-items: center; }
+.trabajo-texto { flex: 1 1 auto; min-width: 0; }
+.trabajo-img { flex: 0 0 auto; margin: 0; width: clamp(200px, 22vw, 320px); text-align: center; }
+.trabajo-img img { width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .22); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); display: block; }
+.trabajo-img figcaption { margin-top: 6px; font-size: 12px; font-weight: 700; color: #ffd9a8; }
+@media (max-width: 760px) { .trabajo-fila { flex-direction: column; gap: 10px; } .trabajo-img { width: auto; } .trabajo-img img { width: auto; max-height: 20vh; margin: 0 auto; } }
+
+.realce { background: linear-gradient(transparent 58%, rgba(255, 138, 61, .55) 58%); color: #fff; font-weight: 800; font-size: 1.12em; padding: 0 3px; border-radius: 3px; }
+
+/* ---- variación de diseños: estaciones sin cuadro y cartel de carretera ---- */
+.sin-caja { text-shadow: 0 2px 14px rgba(10, 6, 30, .85), 0 0 3px rgba(10, 6, 30, .6); color: #fff;
+  h2 { font: 800 clamp(34px, 4.2vw, 64px) / 1.04 $serif; margin: .15em 0 .4em; text-shadow: 0 6px 40px rgba(20, 8, 50, .7), 0 2px 12px rgba(10, 6, 30, .8); }
+  p { font-size: clamp(16px, 1.45vw, 21px); line-height: 1.5; margin: 0 0 .8em; color: #fff; font-weight: 600; max-width: 34em; }
+  .chip { padding: 5px 14px; border-radius: 999px; background: rgba(16, 11, 40, .62); text-shadow: none; }
+  &.foto .arco { border: 4px solid rgba(255, 255, 255, .9); box-shadow: 0 18px 50px rgba(8, 4, 24, .55); }
+  &.foto .lugar { margin: 10px 0 0; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+  .etiquetas span { background: rgba(16, 11, 40, .55); }
+}
+.duo .sin-caja:last-child { align-self: center; }
+.trabajo { max-width: 1100px; width: 100%; margin-top: 3vh; text-shadow: 0 2px 14px rgba(10, 6, 30, .85), 0 0 3px rgba(10, 6, 30, .6); color: #fff;
+  .chip { padding: 5px 14px; border-radius: 999px; background: rgba(16, 11, 40, .62); text-shadow: none; }
+  h2 { font: 800 clamp(36px, 4.6vw, 70px) / 1.02 $serif; margin: .12em 0 .15em; text-shadow: 0 6px 40px rgba(20, 8, 50, .7), 0 2px 12px rgba(10, 6, 30, .8); }
+  .lead { font-size: clamp(16px, 1.5vw, 22px); font-weight: 700; margin: 0 0 14px; max-width: 34em; }
+  .enfoque { font-size: clamp(15px, 1.35vw, 19px); font-weight: 600; margin: 16px 0 12px; max-width: 34em; line-height: 1.45; }
+  .etiquetas span { background: rgba(16, 11, 40, .55); }
+}
+.flujo { list-style: none; margin: 18px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; max-width: 640px;
+  &::before { content: ''; position: absolute; top: 19px; left: 12.5%; right: 12.5%; height: 0; border-top: 4px dashed rgba(255, 255, 255, .45); }
+  &::after { content: ''; position: absolute; top: 18px; left: 12.5%; height: 6px; width: calc(var(--av, 0) * 75%); background: #ff8a3d; border-radius: 4px; box-shadow: 0 0 12px rgba(255, 138, 61, .8); }
+  li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; opacity: .5; transition: opacity .3s;
+    i { font-style: normal; width: 40px; height: 40px; border-radius: 50%; background: #2a1a5a; border: 3px solid #fff; display: grid; place-items: center; font-weight: 800; text-shadow: none; transition: background .3s; }
+    span { font-weight: 800; font-size: clamp(13px, 1.2vw, 17px); }
+    &.on { opacity: 1; i { background: #ff8a3d; color: #1b0f08; } } }
+}
+.flujo-nota { margin: 4px 0 0; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #ffd9a8; }
+.cartel { position: relative; width: min(760px, 100%); margin: 2vh auto 20vh; padding: 24px 34px 26px; background: #0e5a45; color: #fff; text-shadow: none;
+  border: 6px solid #fff; border-radius: 18px; outline: 2px solid rgba(255, 255, 255, .55); outline-offset: -16px; box-shadow: 0 20px 50px rgba(8, 4, 24, .5);
+  &::before, &::after { content: ''; position: absolute; top: 100%; width: 16px; height: 22vh; background: linear-gradient(90deg, #aab0ba, #6b7280); }
+  &::before { left: 18%; } &::after { right: 18%; }
+  .chip { color: #bff5de; }
+  h2 { font: 800 clamp(30px, 3.4vw, 48px) / 1.05 $serif; margin: .2em 0 .3em; }
+  .cargo { font: 700 clamp(19px, 1.8vw, 26px) / 1.2 $serif; margin: 6px 0 2px; }
+  .fecha { color: #bff5de; font-weight: 700; margin: 0 0 10px; }
+  p { font-size: clamp(14px, 1.15vw, 17px); line-height: 1.5; margin: 0 0 .6em; color: #f1fff8; }
+  p b { display: block; color: #bff5de; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+}
+@media (max-width: 760px) {
+  .flujo { max-width: none; li span { font-size: 12px; } li i { width: 34px; height: 34px; } &::before { top: 16px; } &::after { top: 15px; } }
+  .sin-caja { h2 { font-size: 32px; } p { font-size: 15px; } }
+  .cartel { padding: 16px 18px 18px; margin-bottom: 14vh; &::before, &::after { height: 14vh; } }
+}
+
+/* ---- estaciones sin cuadro: tinta azul oscura como "DAVID TORRES" + halo claro para que resalten ---- */
+$tinta: #140a2b;
+$halo-t: 0 0 40px rgba(255, 232, 190, .75), 0 0 14px rgba(255, 236, 205, .85), 0 2px 0 rgba(255, 255, 255, .3);
+$halo-p: 0 0 16px rgba(255, 238, 205, .98), 0 0 6px rgba(255, 238, 205, .95), 0 1px 0 rgba(255, 255, 255, .5);
+.sin-caja, .trabajo, .proyectos {
+  color: $tinta; text-shadow: $halo-p;
+  h2 { color: $tinta; text-shadow: $halo-t; }
+  p, .lead, .enfoque { color: #1a0f33; font-weight: 700; text-shadow: $halo-p; }
+  .chip { background: rgba(255, 244, 225, .88); color: #8a2e10; box-shadow: 0 4px 14px rgba(10, 6, 30, .25); text-shadow: none; }
+  .etiquetas span { background: rgba(255, 244, 225, .86); color: $tinta; border-color: rgba(20, 10, 43, .45); font-weight: 700; text-shadow: none; }
+}
+.sin-caja.foto .lugar { color: $tinta; text-shadow: $halo-p; }
+.trabajo {
+  .realce { color: $tinta; background: linear-gradient(transparent 52%, rgba(255, 138, 61, .85) 52%); text-shadow: none; font-weight: 800; }
+  .flujo li span { color: $tinta; text-shadow: $halo-p; font-weight: 800; }
+  .flujo li i { color: #fff; }
+  .flujo li.on i { color: #1b0f08; }
+  .flujo::before { border-top-color: rgba(20, 10, 43, .55); }
+  .flujo-nota { color: #8a2e10; text-shadow: $halo-p; }
+  .trabajo-img figcaption { color: $tinta; text-shadow: $halo-p; }
+}
+/* que el texto no invada el manubrio en pantallas bajas */
+.sin-caja h2, .trabajo h2 { font-size: clamp(34px, min(4.4vw, 8.5vh), 66px); }
+.sin-caja p, .trabajo .lead, .trabajo .enfoque { font-size: clamp(15px, min(1.45vw, 2.5vh), 21px); }
+.trabajo { margin-top: 0; }
+
+/* "Todo el recorrido, automatizado": insignia oscura de alto contraste */
+.trabajo .flujo-nota { display: inline-flex; align-items: center; gap: 9px; margin: 16px 0 4px; padding: 7px 16px 7px 12px; border-radius: 999px;
+  background: #140a2b; color: #ffe9cf; border: 2px solid #ff8a3d; box-shadow: 0 6px 18px rgba(10, 6, 30, .4); text-shadow: none;
+  font-weight: 800; font-size: clamp(12px, 1.1vw, 15px); letter-spacing: .12em; text-transform: uppercase;
+  &::before { content: '✓'; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #ff8a3d; color: #1b0f08; font-size: 13px; letter-spacing: 0; } }
+
+/* "retorno real": el cuadro naranja cubre las dos palabras completas */
+.trabajo .realce, .realce { background: #ff8a3d; color: #140a2b; padding: 2px 10px; border-radius: 7px; box-decoration-break: clone; -webkit-box-decoration-break: clone; text-shadow: none; font-weight: 800; box-shadow: 0 4px 14px rgba(255, 138, 61, .45); }

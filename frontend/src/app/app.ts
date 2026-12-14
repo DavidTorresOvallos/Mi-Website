@@ -1,5 +1,6 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { LOGOS } from './data/iconos';
+import { VCAMINO, VHITOS, VH, VW, VVCAMINO, VVHITOS, VVH, VVW, puntoVida, puntoVidaV } from './data/vida';
 import { AREA, FACTOR_FINAL, GH, GW, LINEA, MESES, PUNTOS, TICKS_Y, X0, X1, Y_BASE, puntoEn } from './data/ascenso';
 import { CASOS_TOTAL, CONTACTO, CONTENIDO, Lang, UI } from './data/portfolio';
 
@@ -20,7 +21,7 @@ const PAL = [
   { d: [10, 16, 32], l: [216, 120, 144], h: [232, 138, 142], r: [255, 170, 120], b: .8, s: .9 },
   { d: [26, 36, 36], l: [255, 216, 144], h: [255, 220, 160], r: [255, 226, 150], b: 1.04, s: 1.0 },
 ];
-const FIN_VH = 2000;
+const FIN_VH = 2700;
 const DIST_TOTAL = 150;
 
 /** Posición en la tira de escenas: hasta el 90 % del viaje recorre las 6 horas del día; el último tramo llega al sol naciente. */
@@ -34,35 +35,39 @@ function construirParadas(movil: boolean): Parada[] {
     return [
       { id: 'prologo', km: 0, a: 0, b: 0.025 },
       { id: 'salida', km: 0, a: 0.057, b: 0.09 },
-      { id: 'sobre-mi', km: 14, a: 0.122, b: 0.172 },
-      { id: 'trayectoria', km: 26, a: 0.204, b: 0.254 },
-      { id: 'ascenso', km: 38, a: 0.286, b: 0.344 },
-      { id: 'formacion', km: 50, a: 0.376, b: 0.416 },
-      { id: 'proyectos', km: 60, a: 0.448, b: 0.488 },
-      { id: 'proy-1', km: 72, a: 0.52, b: 0.57, casos: [0, 1] },
-      { id: 'proy-2', km: 88, a: 0.602, b: 0.652, casos: [2, 3] },
-      { id: 'proy-3', km: 104, a: 0.684, b: 0.734, casos: [4, 5] },
-      { id: 'prueba', km: 118, a: 0.766, b: 0.816 },
-      { id: 'taller', km: 130, a: 0.848, b: 0.888 },
-      { id: 'destino', km: 142, a: 0.96, b: 1.05 },
+      { id: 'vida', km: 8, a: 0.114, b: 0.158 },
+      { id: 'sobre-mi', km: 16, a: 0.186, b: 0.23 },
+      { id: 'trabajo', km: 24, a: 0.258, b: 0.302 },
+      { id: 'trayectoria', km: 32, a: 0.33, b: 0.374 },
+      { id: 'ascenso', km: 42, a: 0.402, b: 0.453 },
+      { id: 'formacion', km: 52, a: 0.481, b: 0.516 },
+      { id: 'proyectos', km: 62, a: 0.544, b: 0.579 },
+      { id: 'proy-1', km: 74, a: 0.607, b: 0.651, casos: [0, 1] },
+      { id: 'proy-2', km: 88, a: 0.679, b: 0.723, casos: [2, 3] },
+      { id: 'proy-3', km: 102, a: 0.751, b: 0.795, casos: [4, 5] },
+      { id: 'prueba', km: 116, a: 0.823, b: 0.867 },
+      { id: 'taller', km: 128, a: 0.895, b: 0.93 },
+      { id: 'destino', km: 142, a: 1.0, b: 1.05 },
     ];
   }
   const lista: Parada[] = [
     { id: 'prologo', km: 0, a: 0, b: 0.022 },
     { id: 'salida', km: 0, a: 0.04, b: 0.066 },
-    { id: 'sobre-mi', km: 12, a: 0.084, b: 0.118 },
-    { id: 'trayectoria', km: 22, a: 0.136, b: 0.17 },
-    { id: 'ascenso', km: 32, a: 0.188, b: 0.226 },
-    { id: 'formacion', km: 42, a: 0.244, b: 0.272 },
-    { id: 'proyectos', km: 50, a: 0.29, b: 0.318 },
+    { id: 'vida', km: 8, a: 0.084, b: 0.118 },
+    { id: 'sobre-mi', km: 14, a: 0.136, b: 0.17 },
+    { id: 'trabajo', km: 20, a: 0.188, b: 0.222 },
+    { id: 'trayectoria', km: 26, a: 0.24, b: 0.274 },
+    { id: 'ascenso', km: 34, a: 0.292, b: 0.33 },
+    { id: 'formacion', km: 44, a: 0.348, b: 0.376 },
+    { id: 'proyectos', km: 52, a: 0.394, b: 0.422 },
   ];
   for (let i = 0; i < CASOS_TOTAL; i++) {
-    const a = 0.336 + i * 0.064;
+    const a = 0.44 + i * 0.064;
     lista.push({ id: 'caso-' + i, km: 60 + i * 8, a, b: a + 0.03, casos: [i] });
   }
-  lista.push({ id: 'prueba', km: 112, a: 0.72, b: 0.75 });
-  lista.push({ id: 'taller', km: 126, a: 0.782, b: 0.812 });
-  lista.push({ id: 'destino', km: 142, a: 0.9, b: 1.05 });
+  lista.push({ id: 'prueba', km: 112, a: 0.824, b: 0.854 });
+  lista.push({ id: 'taller', km: 126, a: 0.886, b: 0.916 });
+  lista.push({ id: 'destino', km: 142, a: 0.97, b: 1.05 });
   return lista;
 }
 
@@ -86,8 +91,26 @@ export class App {
     return suave(0, 1, (this.progreso() - pa.a) / ((pa.b - pa.a) * 0.72));
   });
   readonly motito = computed(() => puntoEn(this.ascenso()));
+  /** Avance de la motito por el camino de la vida (0→1) en la estación "Mi historia". */
+  readonly vida = computed(() => {
+    const pa = this.paradas().find((x) => x.id === 'vida'); if (!pa) return 0;
+    return suave(0, 1, (this.progreso() - pa.a) / ((pa.b - pa.a) * 0.72));
+  });
+  /** Avance del recorrido de la venta (Venta → Retiro) en la estación "Mi trabajo". */
+  readonly trab = computed(() => {
+    const pa = this.paradas().find((x) => x.id === 'trabajo'); if (!pa) return 0;
+    return suave(0, 1, (this.progreso() - pa.a) / ((pa.b - pa.a) * 0.6));
+  });
+  readonly motoVida = computed(() => puntoVida(this.vida()));
+  readonly motoVidaV = computed(() => puntoVidaV(this.vida()));
+  readonly gvv = { w: VVW, h: VVH, camino: VVCAMINO, hitos: VVHITOS };
+  readonly gv = { w: VW, camino: VCAMINO, hitos: VHITOS };
+  /** Posiciones de las etiquetas del camino de vida: [arriba, abajo]; en celular van más grandes y separadas. */
+  readonly vo = computed(() => this.movil()
+    ? { a: [-66, 48], l1: [-40, 76], l2: [-14, 102], h: 310 }
+    : { a: [-58, 38], l1: [-38, 58], l2: [-20, 76], h: VH });
   titulo(txt: string) { return txt.replace('{n}', String(this.gr.factor)); }
-  readonly finVh = computed(() => (this.movil() ? 2800 : FIN_VH));
+  readonly finVh = computed(() => (this.movil() ? 3000 : FIN_VH));
 
   private readonly destroyRef = inject(DestroyRef);
   private readonly lienzo = viewChild<ElementRef<HTMLCanvasElement>>('carretera');
