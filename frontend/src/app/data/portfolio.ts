@@ -20,9 +20,12 @@ export interface PasoArquitectura { nombre: string; detalle: string; tipo: 'exte
 export const CONTACTO = {
   nombre: 'David Torres Ovallos',
   github: 'https://github.com/DavidTorresOvallos',
-  // TODO(David): agrega aquí tu LinkedIn y un correo público de contacto.
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/david-torres-ovallos-281278238/',
   correo: 'davidtorresovallos@gmail.com',
+  // Usuario de Telegram SIN @ (p. ej. 'david_torres'); vacío = el botón no se muestra. Nunca el número de teléfono.
+  telegram: 'EtNobilis',
+  // Clave pública de Web3Forms (web3forms.com) para enviar el formulario sin abrir el correo; vacío = abre el correo como respaldo.
+  formKey: 'da4c29fb-1ed1-48f5-8397-5d73224f300a',
 };
 
 export interface Contenido {
@@ -214,6 +217,7 @@ export interface Textos {
   sobreTitulo: string; sobreChip: string; lugar: string; sobreTags: string[]; fotoAlt: string;
   problema: string; solucion: string; resultado: string;
   tallerChip: string; tallerTitulo: string;
+  cTitulo: string; cNombre: string; cCorreo: string; cMensaje: string; cEnviar: string; cEnviando: string; cOk: string; cError: string; cFaltan: string; cCorreoAbierto: string;
   destinoChip: string; destinoTitulo: string; destinoTexto: string; destinoGracias: string;
   resumenTitulo: string; resumenProyectos: string; resumenStack: string; irContacto: string; hacerViaje: string; cerrar: string;
   preguntaMotor: string; si: string; no: string;
@@ -264,6 +268,9 @@ export const UI: Record<Lang, Textos> = {
     fotoAlt: 'Retrato de David Torres en una terraza, con banderas de Colombia al fondo',
     problema: 'Problema', solucion: 'Solución', resultado: 'Resultado',
     tallerChip: 'Taller', tallerTitulo: 'Con qué construyo',
+    cTitulo: 'Escríbeme', cNombre: 'Tu nombre', cCorreo: 'Tu correo', cMensaje: 'Tu mensaje', cEnviar: 'Enviar mensaje', cEnviando: 'Enviando…',
+    cOk: '¡Mensaje enviado! Te responderé pronto.', cError: 'No se pudo enviar. Inténtalo de nuevo o escríbeme por LinkedIn.', cFaltan: 'Completa tu nombre, un correo válido y tu mensaje.',
+    cCorreoAbierto: 'Se abrió tu aplicación de correo con el mensaje listo: envíalo desde ahí para que me llegue.',
     destinoChip: 'Destino', destinoTitulo: 'HABLEMOS', destinoTexto: 'Si buscas a alguien que lleve un sistema de la idea a producción, escríbeme.', destinoGracias: 'Gracias por acompañarme en el viaje.',
     resumenTitulo: 'Resumen rápido', resumenProyectos: 'Proyectos', resumenStack: 'Stack', irContacto: 'Ir a contacto', hacerViaje: 'Hacer el viaje', cerrar: 'Cerrar',
     preguntaMotor: '¿Quieres encender el motor para acompañarme en este viaje?', si: 'Sí', no: 'No',
@@ -312,6 +319,9 @@ export const UI: Record<Lang, Textos> = {
     fotoAlt: 'Portrait of David Torres on a terrace with Colombian flags in the background',
     problema: 'Problem', solucion: 'Solution', resultado: 'Result',
     tallerChip: 'Workshop', tallerTitulo: 'What I build with',
+    cTitulo: 'Write me', cNombre: 'Your name', cCorreo: 'Your email', cMensaje: 'Your message', cEnviar: 'Send message', cEnviando: 'Sending…',
+    cOk: 'Message sent! I will reply soon.', cError: 'Could not send. Try again or reach me on LinkedIn.', cFaltan: 'Please add your name, a valid email and your message.',
+    cCorreoAbierto: 'Your email app opened with the message ready: send it from there so it reaches me.',
     destinoChip: 'Destination', destinoTitulo: 'LET’S TALK', destinoTexto: 'If you are looking for someone to take a system from idea to production, write to me.', destinoGracias: 'Thanks for riding along.',
     resumenTitulo: 'Quick summary', resumenProyectos: 'Projects', resumenStack: 'Stack', irContacto: 'Go to contact', hacerViaje: 'Take the journey', cerrar: 'Close',
     preguntaMotor: 'Want to start the engine and ride along with me on this journey?', si: 'Yes', no: 'No',

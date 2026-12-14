@@ -210,14 +210,16 @@
             </div>
           }
           @case ('trayectoria') {
-            <div class="tray tarjeta ancha">
-              <span class="chip">KM {{ pad(pa.km) }} · {{ t().trayChip }}</span>
-              <h2>{{ t().expTitulo }}</h2>
-              <h3 class="cargo">{{ t().expCargo }}</h3>
-              <p class="fecha">{{ t().expFecha }}</p>
-              <p class="lugar2"><b>{{ t().expLugar }}</b></p>
-              <p>{{ t().expDetalle }}</p>
-              <p class="puente">{{ t().expPuente }}</p>
+            <div class="tray-col">
+              <div class="tray tarjeta ancha">
+                <span class="chip">KM {{ pad(pa.km) }} · {{ t().trayChip }}</span>
+                <h2>{{ t().expTitulo }}</h2>
+                <h3 class="cargo">{{ t().expCargo }}</h3>
+                <p class="fecha">{{ t().expFecha }}</p>
+                <p class="lugar2"><b>{{ t().expLugar }}</b></p>
+                <p>{{ t().expDetalle }}</p>
+              </div>
+              <button type="button" class="puente-btn" (click)="irA('ascenso')">{{ t().expPuente }}</button>
             </div>
           }
           @case ('formacion') {
@@ -249,16 +251,32 @@
             </div>
           }
           @case ('destino') {
-            <div class="destino tarjeta ancha">
-              <span class="chip">KM {{ pad(pa.km) }} · {{ t().destinoChip }}</span>
-              <h2>{{ t().destinoTitulo }}</h2>
-              <p>{{ t().destinoTexto }}</p>
-              <div class="acciones">
-                <a class="btn" [href]="contacto.github" target="_blank" rel="noopener">GitHub</a>
-                @if (contacto.linkedin) { <a class="btn fantasma" [href]="contacto.linkedin" target="_blank" rel="noopener">LinkedIn</a> }
-                @if (contacto.correo) { <a class="btn fantasma" [href]="'mailto:' + contacto.correo">Email</a> }
+            <div class="destino2">
+              <div class="d-izq sin-caja">
+                <span class="chip">KM {{ pad(pa.km) }} · {{ t().destinoChip }}</span>
+                <h2>{{ t().destinoTitulo }}</h2>
+                <p>{{ t().destinoTexto }}</p>
+                <div class="acciones izq">
+                  <a class="btn" [href]="contacto.github" target="_blank" rel="noopener">GitHub</a>
+                  @if (contacto.linkedin) { <a class="btn oscuro" [href]="contacto.linkedin" target="_blank" rel="noopener">LinkedIn</a> }
+                  @if (contacto.telegram) { <a class="btn oscuro" [href]="'https://t.me/' + contacto.telegram" target="_blank" rel="noopener">Telegram</a> }
+                </div>
+                <small>{{ t().destinoGracias }}</small>
               </div>
-              <small>{{ t().destinoGracias }}</small>
+              <form class="d-form" (submit)="enviarMensaje($event)" novalidate>
+                <h3>{{ t().cTitulo }}</h3>
+                <label><span>{{ t().cNombre }}</span><input type="text" name="nombre" autocomplete="name" maxlength="80" [value]="nombreF()" (input)="nombreF.set($any($event.target).value)"></label>
+                <label><span>{{ t().cCorreo }}</span><input type="email" name="correo" autocomplete="email" maxlength="120" [value]="correoF()" (input)="correoF.set($any($event.target).value)"></label>
+                <label><span>{{ t().cMensaje }}</span><textarea name="mensaje" rows="4" maxlength="2000" [value]="mensajeF()" (input)="mensajeF.set($any($event.target).value)"></textarea></label>
+                <input class="honey" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" [value]="honey()" (input)="honey.set($any($event.target).value)">
+                <button class="btn" type="submit" [disabled]="estadoF() === 'enviando'">{{ estadoF() === 'enviando' ? t().cEnviando : t().cEnviar }}</button>
+                @switch (estadoF()) {
+                  @case ('ok') { <p class="msg ok" role="status">{{ t().cOk }}</p> }
+                  @case ('error') { <p class="msg mal" role="alert">{{ t().cError }}</p> }
+                  @case ('correo') { <p class="msg aviso" role="status">{{ t().cCorreoAbierto }}</p> }
+                  @case ('faltan') { <p class="msg mal" role="alert">{{ t().cFaltan }}</p> }
+                }
+              </form>
             </div>
           }
           @default {

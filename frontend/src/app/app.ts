@@ -78,6 +78,29 @@ function construirParadas(movil: boolean): Parada[] {
 })
 export class App {
   readonly contacto = CONTACTO;
+  // formulario de contacto
+  readonly nombreF = signal(''); readonly correoF = signal(''); readonly mensajeF = signal(''); readonly honey = signal('');
+  readonly estadoF = signal<'idle' | 'enviando' | 'ok' | 'error' | 'faltan' | 'correo'>('idle');
+  async enviarMensaje(ev: Event) {
+    ev.preventDefault();
+    if (this.estadoF() === 'enviando') return;
+    const n = this.nombreF().trim(), c = this.correoF().trim(), m = this.mensajeF().trim();
+    if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c) || m.length < 5) { this.estadoF.set('faltan'); return; }
+    if (this.honey()) { this.estadoF.set('ok'); return; } // trampa para bots
+    if (!CONTACTO.formKey) { // sin servicio configurado: abre el correo con el mensaje listo
+      window.location.href = 'mailto:' + CONTACTO.correo + '?subject=' + encodeURIComponent('Mensaje desde tu portafolio · ' + n) + '&body=' + encodeURIComponent(m + '\n\n' + n + ' · ' + c);
+      this.estadoF.set('correo'); return;
+    }
+    this.estadoF.set('enviando');
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: CONTACTO.formKey, subject: 'Mensaje desde tu portafolio · ' + n, name: n, email: c, message: m }),
+      });
+      const j = await r.json();
+      if (j.success) { this.estadoF.set('ok'); this.nombreF.set(''); this.correoF.set(''); this.mensajeF.set(''); } else { this.estadoF.set('error'); }
+    } catch { this.estadoF.set('error'); }
+  }
   readonly lang = signal<Lang>('en');
   readonly t = computed(() => UI[this.lang()]);
   readonly c = computed(() => CONTENIDO[this.lang()]);
