@@ -106,6 +106,7 @@ export class App {
     this.lang.set(n);
     try { localStorage.setItem('lang', n); } catch { /* sin almacenamiento */ }
     document.documentElement.lang = n;
+    document.title = this.t().titulo;
   }
   responderMotor(si: boolean) {
     this.preguntaMotor.set(false);
@@ -176,6 +177,7 @@ export class App {
     this.reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
     try { const g = localStorage.getItem('lang'); if (g === 'es' || g === 'en') this.lang.set(g); } catch { /* sin almacenamiento */ }
     document.documentElement.lang = this.lang();
+    document.title = this.t().titulo;
     const medir = () => {
       this.vw = innerWidth; this.vh = innerHeight; this.dpr = Math.min(devicePixelRatio || 1, 1.5);
       const c = this.lienzo()!.nativeElement;

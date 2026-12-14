@@ -203,6 +203,7 @@ export interface Textos {
   heroArrancar: string; heroResumen: string;
   paradas: Record<string, string>; proyecto: string;
   expPuente: string; formChip: string;
+  titulo: string;
   ascAuto: string;
   ascLinea1: string; ascLinea2: string;
   ascChip: string; ascTitulo: string; ascSub: string; ascNota: string; ascEje: string; meses: string[];
@@ -226,6 +227,7 @@ export const UI: Record<Lang, Textos> = {
     paradas: { formacion: 'Formación', ascenso: 'El ascenso', proyectos: 'Mis proyectos', prologo: 'Prólogo', prueba: 'La prueba', salida: 'Salida', 'sobre-mi': 'Sobre mí', trayectoria: 'Mi camino', 'proy-1': 'Colinas 1–2', 'proy-2': 'Colinas 3–4', 'proy-3': 'Colinas 5–6', taller: 'Taller · Stack', destino: 'Hablemos' },
     proyecto: 'Proyecto',
     expPuente: 'Así ha crecido la operación ↓', formChip: 'Formación',
+    titulo: 'David Torres · Mi Biker Curriculum',
     ascAuto: 'La verificación de pagos es automática: el sistema detecta el pago en el banco y lo confirma sin intervención humana.',
     ascLinea1: 'Con los sistemas (datos reales)', ascLinea2: 'Ritmo de las primeras semanas (referencia)',
     ascChip: 'El ascenso', ascTitulo: 'Las ventas semanales se multiplicaron por más de {n} en cinco meses', ascSub: 'Ventas P2P semanales de Pochonance',
@@ -259,6 +261,7 @@ export const UI: Record<Lang, Textos> = {
     paradas: { formacion: 'Education', ascenso: 'The climb', proyectos: 'My projects', prologo: 'Prologue', prueba: 'The proof', salida: 'Departure', 'sobre-mi': 'About me', trayectoria: 'My path', 'proy-1': 'Hills 1–2', 'proy-2': 'Hills 3–4', 'proy-3': 'Hills 5–6', taller: 'Workshop · Stack', destino: 'Let’s talk' },
     proyecto: 'Project',
     expPuente: 'How the operation has grown ↓', formChip: 'Education',
+    titulo: 'David Torres · My Biker Curriculum',
     ascAuto: 'Payment verification is automatic: the system detects the payment at the bank and confirms it with no human intervention.',
     ascLinea1: 'With the systems (real data)', ascLinea2: 'Pace of the first weeks (reference)',
     ascChip: 'The climb', ascTitulo: 'Weekly sales multiplied by more than {n} in five months', ascSub: 'Weekly P2P sales at Pochonance',
