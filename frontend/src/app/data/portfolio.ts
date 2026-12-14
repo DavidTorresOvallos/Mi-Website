@@ -219,7 +219,7 @@ export interface Textos {
   tallerChip: string; tallerTitulo: string;
   cTitulo: string; cNombre: string; cCorreo: string; cMensaje: string; cEnviar: string; cEnviando: string; cOk: string; cError: string; cFaltan: string; cCorreoAbierto: string;
   destinoChip: string; destinoTitulo: string; destinoTexto: string; destinoGracias: string;
-  resumenTitulo: string; resumenProyectos: string; resumenStack: string; irContacto: string; hacerViaje: string; cerrar: string;
+  resumenQuien: string; resumenDatos: string[]; resumenLista: string[]; resumenTitulo: string; resumenProyectos: string; resumenStack: string; irContacto: string; hacerViaje: string; cerrar: string;
   preguntaMotor: string; si: string; no: string;
   sonidoOn: string; sonidoOff: string; idioma: string; motoAlt: string; salida: string; espejo: string; anterior: string; siguiente: string;
 }
@@ -272,7 +272,10 @@ export const UI: Record<Lang, Textos> = {
     cOk: '¡Mensaje enviado! Te responderé pronto.', cError: 'No se pudo enviar. Inténtalo de nuevo o escríbeme por LinkedIn.', cFaltan: 'Completa tu nombre, un correo válido y tu mensaje.',
     cCorreoAbierto: 'Se abrió tu aplicación de correo con el mensaje listo: envíalo desde ahí para que me llegue.',
     destinoChip: 'Destino', destinoTitulo: 'HABLEMOS', destinoTexto: 'Si buscas a alguien que lleve un sistema de la idea a producción, escríbeme.', destinoGracias: 'Gracias por acompañarme en el viaje.',
-    resumenTitulo: 'Resumen rápido', resumenProyectos: 'Proyectos', resumenStack: 'Stack', irContacto: 'Ir a contacto', hacerViaje: 'Hacer el viaje', cerrar: 'Cerrar',
+    resumenQuien: 'Soy David, de Cúcuta (Colombia). Creo sistemas que resuelven problemas reales y generan retorno real. Hoy soy desarrollador principal en Pochonance, una plataforma financiera P2P de cripto.',
+    resumenDatos: ['Cúcuta, Colombia', 'Pochonance · desde mayo 2026', 'Ingeniería de Sistemas · UFPS', 'Español nativo · Inglés B1', 'Apasionado por las motos'],
+    resumenLista: ['Asignación automática de ventas', 'Verificación de pagos', 'Diagnóstico de fallos en producción', 'Resiliencia ante los límites de Binance', 'Lectura automática de movimientos', 'Bots de Telegram y Mini App'],
+    resumenTitulo: 'Resumen rápido', resumenProyectos: 'Proyectos que he hecho', resumenStack: 'Stack', irContacto: 'Ir a contacto', hacerViaje: 'Hacer el viaje', cerrar: 'Cerrar',
     preguntaMotor: '¿Quieres encender el motor para acompañarme en este viaje?', si: 'Sí', no: 'No',
     sonidoOn: 'Silenciar el motor', sonidoOff: 'Encender el motor', idioma: 'Cambiar idioma', motoAlt: 'Manubrio de una moto café racer visto desde el piloto', salida: 'Volver a la salida', espejo: 'Retrovisor', anterior: 'Estación anterior', siguiente: 'Siguiente estación',
   },
@@ -323,7 +326,10 @@ export const UI: Record<Lang, Textos> = {
     cOk: 'Message sent! I will reply soon.', cError: 'Could not send. Try again or reach me on LinkedIn.', cFaltan: 'Please add your name, a valid email and your message.',
     cCorreoAbierto: 'Your email app opened with the message ready: send it from there so it reaches me.',
     destinoChip: 'Destination', destinoTitulo: 'LET’S TALK', destinoTexto: 'If you are looking for someone to take a system from idea to production, write to me.', destinoGracias: 'Thanks for riding along.',
-    resumenTitulo: 'Quick summary', resumenProyectos: 'Projects', resumenStack: 'Stack', irContacto: 'Go to contact', hacerViaje: 'Take the journey', cerrar: 'Close',
+    resumenQuien: 'I’m David, from Cúcuta (Colombia). I build systems that solve real problems and generate a real return. Today I’m the main developer at Pochonance, a P2P crypto financial platform.',
+    resumenDatos: ['Cúcuta, Colombia', 'Pochonance · since May 2026', 'Systems Engineering · UFPS', 'Spanish native · English B1', 'Passionate about motorcycles'],
+    resumenLista: ['Automatic sale allocation', 'Payment verification', 'Diagnosing production failures', 'Resilience against Binance rate limits', 'Automatic movement reading', 'Telegram bots and Mini App'],
+    resumenTitulo: 'Quick summary', resumenProyectos: 'Projects I’ve built', resumenStack: 'Stack', irContacto: 'Go to contact', hacerViaje: 'Take the journey', cerrar: 'Close',
     preguntaMotor: 'Want to start the engine and ride along with me on this journey?', si: 'Yes', no: 'No',
     sonidoOn: 'Mute the engine', sonidoOff: 'Start the engine', idioma: 'Change language', motoAlt: 'Café racer motorcycle handlebar seen from the rider’s point of view', salida: 'Back to the start', espejo: 'Mirror', anterior: 'Previous stop', siguiente: 'Next stop',
   },

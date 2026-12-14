@@ -342,14 +342,15 @@
         <button type="button" class="cerrar" (click)="resumenAbierto.set(false)" [attr.aria-label]="t().cerrar">✕</button>
         <h2>{{ contacto.nombre }}</h2>
         <p class="rol2">{{ c().titular }}</p>
-        <p>{{ c().resumen }}</p>
-        <div class="metricas">@for (m of c().metricas; track m.etiqueta) { <div><b>{{ m.valor }}</b><span>{{ m.etiqueta }}</span></div> }</div>
+        <p>{{ t().resumenQuien }}</p>
+        <div class="datos">@for (d of t().resumenDatos; track d) { <span>{{ d }}</span> }</div>
         <h4>{{ t().resumenProyectos }}</h4>
-        <ul>@for (cs of c().casos; track cs.id) { <li><b>{{ cs.titulo }}</b> — {{ cs.resultado }}</li> }</ul>
+        <ul class="lista-corta">@for (x of t().resumenLista; track x) { <li>{{ x }}</li> }</ul>
         <h4>{{ t().resumenStack }}</h4>
-        <p>@for (g of c().habilidades; track g.grupo) { <span class="gl"><b>{{ g.grupo }}:</b> {{ g.items.slice(0, 4).join(', ') }}. </span> }</p>
+        <p>{{ t().trabajoTags.join(' · ') }}</p>
         <div class="acciones">
           <a class="btn" [href]="contacto.github" target="_blank" rel="noopener">GitHub</a>
+          @if (contacto.linkedin) { <a class="btn fantasma" [href]="contacto.linkedin" target="_blank" rel="noopener">LinkedIn</a> }
           <button type="button" class="btn fantasma" (click)="irA('destino')">{{ t().irContacto }}</button>
           <button type="button" class="btn fantasma" (click)="resumenAbierto.set(false)">{{ t().hacerViaje }}</button>
         </div>

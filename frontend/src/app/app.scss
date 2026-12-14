@@ -302,3 +302,8 @@ $halo-p: 0 0 16px rgba(255, 238, 205, .98), 0 0 6px rgba(255, 238, 205, .95), 0 
 }
 
 .d-form .msg.aviso { color: #8a2e10; }
+
+/* resumen rápido: datos en etiquetas y proyectos en lista corta */
+.modal .datos { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; span { font-size: 13px; font-weight: 700; padding: 6px 13px; border: 1px solid rgba(255, 176, 112, .6); border-radius: 999px; color: #ffe9cf; background: rgba(255, 138, 61, .12); } }
+.modal .lista-corta { columns: 2; column-gap: 28px; padding-left: 18px; li { margin-bottom: 5px; break-inside: avoid; } }
+@media (max-width: 760px) { .modal .lista-corta { columns: 1; } }
